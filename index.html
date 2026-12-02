@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thi Ma-thi-ơ · Bị chấm bằng bút đỏ</title>
 <meta name="description" content="Mỗi lượt vào thi là một đề 30 câu ngẫu nhiên từ đề cương 300 câu Ma-thi-ơ. Đúng sai báo ngay, kèm vài câu cà khịa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,41 +31,45 @@
     --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -12px rgba(0,0,0,.6);
   }
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;min-height:100vh;background:var(--paper);color:var(--ink);
-  font-family:var(--font-ui);font-size:17px;line-height:1.55;
-  padding:20px 16px 56px;
+  margin:0;min-height:100vh;min-height:100dvh;background:var(--paper);color:var(--ink);
+  font-family:var(--font-ui);font-size:16px;line-height:1.5;touch-action:manipulation;
+  padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
 }
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-.wrap{max-width:660px;margin:0 auto}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;min-height:calc(100vh - 20px);min-height:calc(100dvh - 20px)}
 
 /* sheet: lined exam paper with red margin */
 .sheet{
-  position:relative;background:var(--sheet);border-radius:6px;box-shadow:var(--shadow);
-  padding:26px 22px 26px 58px;
+  position:relative;flex:1;min-height:0;display:block;background:var(--sheet);border-radius:8px;box-shadow:var(--shadow);
+  padding:20px 18px 22px 50px;
   background-image:linear-gradient(var(--rule) 1px,transparent 1px);
   background-size:100% 32px;background-position:0 10px;
 }
-.sheet::before{content:"";position:absolute;top:0;bottom:0;left:40px;width:2px;background:var(--red);opacity:.55}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:34px;width:2px;background:var(--red);opacity:.55}
 .sheet>*{position:relative}
+body.inquiz{height:100vh;height:100dvh;overflow:hidden}
+body.inquiz .wrap{height:100%;min-height:0}
+.sheet.quiz{display:flex;flex-direction:column;background-image:none;padding:12px 12px 12px 38px}
+.sheet.quiz::before{left:24px}
 
 h1,h2{font-weight:700;line-height:1.2;margin:0}
-.title{font-size:clamp(28px,6vw,38px);letter-spacing:-.01em;background:var(--sheet);display:inline;padding:0 6px 0 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.title{font-size:clamp(26px,6vw,36px);letter-spacing:-.01em;background:var(--sheet);display:inline;padding:0 6px 0 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .sub{margin:10px 0 0;color:var(--ink-soft);background:var(--sheet);display:inline-block;padding-right:6px}
 .pen{font-family:var(--font-pen);font-weight:700;color:var(--red);line-height:1.15}
 
 /* top bar */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.who{font-size:14px;color:var(--ink-soft)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;min-height:34px}
+.who{font-size:14px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who b{color:var(--ink)}
-.iconbtn{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:6px 12px;font-size:14px}
+.iconbtn{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;width:38px;height:34px;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}
 .iconbtn:hover{border-color:var(--ink-soft)}
 
 /* login */
-.field{display:block;margin:28px 0 14px;background:var(--sheet);padding:2px 6px 2px 0}
+.field{display:block;margin:26px 0 14px;background:var(--sheet);padding:2px 6px 2px 0}
 .field span{display:block;font-weight:600;margin-bottom:6px}
 .field input{
   width:100%;font:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;
@@ -75,70 +79,83 @@ h1,h2{font-weight:700;line-height:1.2;margin:0}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border:2px solid var(--ink);background:var(--ink);color:var(--sheet);
-  padding:12px 22px;border-radius:8px;font-weight:600;font-size:17px;
+  padding:12px 22px;border-radius:10px;font-weight:600;font-size:17px;
   transition:transform .12s ease,box-shadow .12s ease;
 }
-.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--red)}
+@media (hover:hover){.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--red)}}
 .btn:active{transform:none;box-shadow:none}
 .btn.ghost{background:var(--sheet);color:var(--ink)}
-.rules{margin:26px 0 0;padding:0;list-style:none;background:var(--sheet);display:inline-block;padding-right:8px;color:var(--ink-soft);font-size:15px}
+.rules{margin:24px 0 0;padding:0;list-style:none;background:var(--sheet);display:inline-block;padding-right:8px;color:var(--ink-soft);font-size:15px}
 .rules li{margin:2px 0}
 
-/* progress: 30 score boxes */
-.score-row{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:0 0 18px;background:var(--sheet);padding:4px 6px 4px 0}
-.cell{aspect-ratio:1;border:1.5px solid var(--rule);border-radius:4px;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1}
-.cell.now{border-color:var(--ink);box-shadow:0 0 0 2px var(--hi)}
-.cell.ok{border-color:var(--green);background:var(--green-bg);color:var(--green)}
-.cell.no{border-color:var(--red);background:var(--red-bg);color:var(--red)}
-
-/* question */
-.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink-soft);margin-bottom:8px;background:var(--sheet);padding:2px 6px 2px 0}
-.q{font-size:clamp(19px,4.4vw,22px);font-weight:600;line-height:1.45;margin:0 0 18px;background:var(--sheet);padding:2px 6px 2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.opts{display:grid;gap:10px}
+/* quiz screen: fixed header, scrolling middle, pinned feedback */
+.qhead{flex-shrink:0}
+.prog{display:grid;gap:2px;margin:0 0 6px}
+.prog i{height:8px;border-radius:2px;background:var(--rule)}
+.prog i.ok{background:var(--green)}
+.prog i.no{background:var(--red)}
+.prog i.now{background:var(--hi);outline:1.5px solid var(--ink);outline-offset:0}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-soft)}
+.qa{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 2px 4px 0}
+.q{font-size:clamp(17px,4.8vw,21px);font-weight:600;line-height:1.4;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
 .opt{
-  display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;text-align:left;
-  width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);
-  transition:transform .12s ease,background .12s ease,border-color .12s ease;
+  display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;text-align:left;
+  width:100%;padding:9px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);
+  font-size:15.5px;line-height:1.35;
+  transition:background .12s ease,border-color .12s ease;
 }
 .opt .key{
-  width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;
-  font-weight:700;font-size:14px;margin-top:1px;
+  width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;
+  font-weight:700;font-size:13px;
 }
-.opt:hover:not(:disabled){transform:translateX(3px);background:color-mix(in srgb,var(--hi) 35%,var(--sheet))}
+@media (hover:hover){.opt:hover:not(:disabled){background:color-mix(in srgb,var(--hi) 35%,var(--sheet))}}
 .opt:disabled{cursor:default}
 .opt.right{border-color:var(--green);background:var(--green-bg);color:var(--green)}
-.opt.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
-.opt.dim{opacity:.55}
+.opt.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.opt.wrong .t{text-decoration:line-through;text-decoration-thickness:2px}
+.opt.dim{opacity:.5}
 .opt .t{color:var(--ink)}
 .opt.right .t,.opt.wrong .t{color:inherit}
 
-/* feedback */
-.fb{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--sheet);padding:12px 8px 12px 0}
+/* feedback (wrong answers only) */
+.fb{flex-shrink:0;margin-top:8px;padding-top:10px;border-top:2px dashed var(--rule);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
 .fb[hidden]{display:none}
 .stamp{
-  font-family:var(--font-pen);font-weight:700;font-size:44px;line-height:1;
-  border:4px solid currentColor;border-radius:10px;padding:4px 14px 8px;transform:rotate(-7deg);
+  font-family:var(--font-pen);font-weight:700;font-size:34px;line-height:1;
+  border:3px solid currentColor;border-radius:9px;padding:2px 12px 6px;transform:rotate(-7deg);
   animation:stamp .28s cubic-bezier(.2,1.6,.4,1) both;
 }
 .stamp.ok{color:var(--green)}
 .stamp.no{color:var(--red)}
 @keyframes stamp{from{transform:rotate(-7deg) scale(2.2);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:1}}
-.note{font-size:clamp(23px,5vw,28px)}
-.ref{grid-column:1/-1;font-size:14px;color:var(--ink-soft);border-top:1px dashed var(--rule);padding-top:8px}
-.next{margin-top:14px;display:flex;justify-content:flex-end;background:var(--sheet);padding:4px 6px 4px 0}
+.note{font-size:clamp(20px,5.4vw,26px)}
+.ref{grid-column:1/-1;font-size:12.5px;line-height:1.4;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.next{flex-shrink:0;margin-top:8px}
+.next .btn{width:100%}
 
 /* result */
-.grade{display:flex;align-items:center;gap:20px;margin:6px 0 4px;background:var(--sheet);padding:6px 8px 6px 0;flex-wrap:wrap}
-.big{font-size:clamp(64px,18vw,92px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.grade{display:flex;align-items:center;gap:18px;margin:6px 0 4px;background:var(--sheet);padding:6px 8px 6px 0;flex-wrap:wrap}
+.big{font-size:clamp(60px,18vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1}
 .big small{font-size:.38em;color:var(--ink-soft);font-weight:600;letter-spacing:0}
-.verdict{font-size:clamp(26px,6vw,34px)}
-.roast{margin:8px 0 18px;font-size:18px;background:var(--sheet);display:inline;padding:0 6px 0 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;background:var(--sheet);padding:4px 8px 4px 0}
+.verdict{font-size:clamp(24px,6vw,32px)}
+.roast{margin:8px 0 14px;font-size:17px;background:var(--sheet);display:inline;padding:0 6px 0 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;background:var(--sheet);padding:4px 8px 4px 0}
 details.review{background:var(--sheet);padding:8px 8px 8px 0;margin-top:6px}
 details.review summary{cursor:pointer;font-weight:600}
 .rv{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .rv li{border-left:4px solid var(--red);padding:2px 0 2px 12px;font-size:15px}
 .rv .ans{color:var(--green);font-weight:600}
+
+/* toast for correct answers (auto-advance) */
+#toast{
+  position:fixed;left:50%;top:max(5px,env(safe-area-inset-top));transform:translate(-50%,-10px);
+  width:max-content;max-width:min(94vw,520px);text-align:center;background:var(--green-bg);color:var(--green);
+  border:2px solid var(--green);border-radius:10px;padding:3px 12px 5px;
+  font-family:var(--font-pen);font-weight:700;font-size:18px;line-height:1.15;
+  z-index:60;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* effects */
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
@@ -149,12 +166,26 @@ body.shake .wrap{animation:shake .45s cubic-bezier(.36,.07,.19,.97) both}
 .rain{position:fixed;top:-40px;z-index:45;pointer-events:none;font-size:30px;animation:fall 1.7s ease-in forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(260deg);opacity:.9}}
 
+@media (min-width:600px){
+  body{padding:20px 16px}
+  .wrap{min-height:min(calc(100dvh - 40px),840px)}
+  body.inquiz .wrap{height:min(100%,840px)}
+  .sheet.quiz{padding:18px 20px 18px 54px}
+  .sheet.quiz::before{left:36px}
+  .q{font-size:22px}
+  .opt{font-size:17px;padding:12px 14px}
+}
+@media (max-height:700px){
+  .q{font-size:16.5px;margin:2px 0 8px}
+  .opts{gap:6px}
+  .opt{padding:7px 10px;font-size:15px}
+  .stamp{font-size:28px}
+  .note{font-size:19px}
+  .ref{-webkit-line-clamp:2}
+}
 @media (max-width:480px){
-  .sheet{padding:20px 14px 22px 40px}
+  .sheet{padding:16px 12px 18px 38px}
   .sheet::before{left:26px}
-  .score-row{grid-template-columns:repeat(10,1fr)}
-  .fb{grid-template-columns:1fr}
-  .stamp{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -163,10 +194,11 @@ body.shake .wrap{animation:shake .45s cubic-bezier(.36,.07,.19,.97) both}
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap">
   <div class="bar">
     <div class="who" id="who"></div>
-    <button class="iconbtn" id="snd" type="button" aria-pressed="true">Âm thanh: bật</button>
+    <button class="iconbtn" id="snd" type="button" aria-pressed="true" aria-label="Âm thanh: bật">🔊</button>
   </div>
   <main class="sheet" id="app" aria-live="polite"></main>
 </div>
@@ -318,7 +350,8 @@ const sfxGood = () => beep([660, 880, 1100], .11, "triangle");
 const sfxBad = () => beep([220, 165, 110], .16, "sawtooth", .06);
 function renderSound(){
   const b = $("#snd");
-  b.textContent = "Âm thanh: " + (soundOn ? "bật" : "tắt");
+  b.textContent = soundOn ? "🔊" : "🔇";
+  b.setAttribute("aria-label", "Âm thanh: " + (soundOn ? "bật" : "tắt"));
   b.setAttribute("aria-pressed", String(soundOn));
 }
 $("#snd").addEventListener("click", () => { soundOn = !soundOn; store.set("mt_sound", soundOn); renderSound(); });
@@ -396,7 +429,7 @@ function viewedCount(){ return (store.get("mt_seen", [])).length; }
 
 /* ---------- state ---------- */
 let name = store.get("mt_name", "");
-let exam = [], idx = 0, score = 0, results = [], goodStreak = 0, badStreak = 0, examId = "", locked = false, qStart = 0;
+let exam = [], idx = 0, score = 0, results = [], goodStreak = 0, badStreak = 0, examId = "", locked = false, qStart = 0, armedAt = 0, toastT = 0;
 
 function who(){
   $("#who").innerHTML = name ? "Thí sinh: <b>" + esc(name) + "</b>" : "";
@@ -406,6 +439,7 @@ function say(t){ return t.replace(/\{n\}/g, nm()); }
 
 /* ---------- screens ---------- */
 function showLogin(){
+  $("#app").classList.remove("quiz"); document.body.classList.remove("inquiz");
   who();
   const seenN = viewedCount();
   $("#app").innerHTML = `
@@ -439,37 +473,47 @@ function startExam(){
   who(); showQuestion();
 }
 
-function scoreRow(){
+function progBar(){
   let h = "";
   for (let i = 0; i < exam.length; i++){
     const r = results[i];
-    const cls = r === undefined ? (i === idx ? "now" : "") : (r ? "ok" : "no");
-    h += `<div class="cell ${cls}" aria-hidden="true">${r === undefined ? "" : (r ? "✓" : "✗")}</div>`;
+    h += `<i class="${r === undefined ? (i === idx ? "now" : "") : (r ? "ok" : "no")}"></i>`;
   }
-  return `<div class="score-row" role="img" aria-label="Đã làm ${results.length}/${exam.length} câu, đúng ${score}">${h}</div>`;
+  return `<div class="prog" style="grid-template-columns:repeat(${exam.length},1fr)" role="img" aria-label="Đã làm ${results.length}/${exam.length} câu, đúng ${score}">${h}</div>`;
+}
+function toast(t){
+  const el = $("#toast");
+  el.textContent = t; el.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2300);
 }
 
 function showQuestion(){
-  locked = false; qStart = Date.now();
+  locked = false; qStart = Date.now(); armedAt = qStart + 350;
   const q = exam[idx];
-  const chap = q.ch === "TỔNG QUAN SÁCH MA-THI-Ơ" ? "Tổng quan sách" : q.ch.replace("CHƯƠNG", "Chương");
-  $("#app").innerHTML = `
-    ${scoreRow()}
-    <div class="meta"><span>Câu ${idx + 1}/${exam.length} · đề số ${examId}</span><span>${esc(chap)} · đúng ${score}</span></div>
-    <h2 class="q">${esc(q.q)}</h2>
-    <div class="opts" id="opts">
-      ${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><span class="key">${LETTERS[i]}</span><span class="t">${esc(o.t)}</span></button>`).join("")}
+  const chap = q.ch === "TỔNG QUAN SÁCH MA-THI-Ơ" ? "Tổng quan" : q.ch.replace("CHƯƠNG", "Chương");
+  const app = $("#app");
+  app.classList.add("quiz"); document.body.classList.add("inquiz");
+  app.innerHTML = `
+    <div class="qhead">
+      ${progBar()}
+      <div class="meta"><span>Câu ${idx + 1}/${exam.length} · ${esc(chap)}</span><span id="tally">✓ ${score} · ✗ ${results.length - score}</span></div>
+    </div>
+    <div class="qa">
+      <h2 class="q">${esc(q.q)}</h2>
+      <div class="opts" id="opts">
+        ${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><span class="key">${LETTERS[i]}</span><span class="t">${esc(o.t)}</span></button>`).join("")}
+      </div>
     </div>
     <div class="fb" id="fb" hidden></div>
     <div class="next" id="nx" hidden></div>`;
   $("#opts").addEventListener("click", e => {
     const b = e.target.closest(".opt"); if (b) choose(+b.dataset.i, e);
   });
-  window.scrollTo({top: 0, behavior: reduceMotion ? "auto" : "smooth"});
+  window.scrollTo(0, 0);
 }
 
 function choose(i, ev){
-  if (locked) return; locked = true;
+  if (locked || Date.now() < armedAt) return; locked = true;
   const q = exam[idx];
   const ok = q.opts[i].ok;
   results[idx] = ok;
@@ -481,6 +525,8 @@ function choose(i, ev){
     else if (k === i) b.classList.add("wrong");
     else b.classList.add("dim");
   });
+  $(".prog").outerHTML = progBar();
+  $("#tally").textContent = `✓ ${score} · ✗ ${results.length - score}`;
 
   const dt = Date.now() - qStart;
   let raw;
@@ -491,27 +537,29 @@ function choose(i, ev){
   const st = ok ? STREAK_GOOD[goodStreak] : STREAK_BAD[badStreak];
   if (st) raw = st;
   const line = say(raw);
+
+  if (ok){
+    // đúng: nháy xanh, hiện câu bình dạng toast rồi tự sang câu tiếp
+    toast(line);
+    sfxGood();
+    const r = (ev && ev.target && ev.target.getBoundingClientRect) ? ev.target.getBoundingClientRect() : null;
+    confetti(r ? r.left + Math.min(r.width, 300) / 2 : innerWidth / 2, r ? r.top : innerHeight / 3);
+    setTimeout(next, 700);
+    return;
+  }
+
+  // sai: dừng lại, hiện lỗi và chờ bấm "Câu tiếp"
   const ref = q.r ? `<div class="ref">Đối chiếu: ${esc(q.r)}</div>` : "";
   const fb = $("#fb");
   fb.hidden = false;
-  fb.innerHTML = `<div class="stamp ${ok ? "ok" : "no"}">${ok ? "ĐÚNG" : "SAI"}</div><div class="note pen">${esc(line)}</div>${ref}`;
+  fb.innerHTML = `<div class="stamp no">SAI</div><div class="note pen">${esc(line)}</div>${ref}`;
   const nx = $("#nx"); nx.hidden = false;
   const last = idx === exam.length - 1;
   nx.innerHTML = `<button class="btn" id="go" type="button">${last ? "Nộp bài, xem điểm" : "Câu tiếp"}</button>`;
   $("#go").addEventListener("click", next);
   $("#go").focus({preventScroll: true});
-  fb.scrollIntoView({block: "nearest", behavior: reduceMotion ? "auto" : "smooth"});
-
-  // refresh score row
-  $(".score-row").outerHTML = scoreRow();
-
-  if (ok){
-    sfxGood();
-    const r = (ev && ev.target && ev.target.getBoundingClientRect) ? ev.target.getBoundingClientRect() : null;
-    confetti(r ? r.left + Math.min(r.width, 300) / 2 : innerWidth / 2, r ? r.top : innerHeight / 3);
-  } else {
-    sfxBad(); disaster();
-  }
+  const right = $(".opt.right"); if (right) right.scrollIntoView({block: "nearest"});
+  sfxBad(); disaster();
 }
 
 function next(){
@@ -520,6 +568,7 @@ function next(){
 }
 
 function showResult(){
+  $("#app").classList.remove("quiz"); document.body.classList.remove("inquiz");
   const tier = TIERS.find(t => score >= t.min);
   const pass = score >= PASS_MARK;
   const wrong = exam.map((q, i) => ({q, i})).filter(x => !results[x.i]);
